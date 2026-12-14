@@ -1,0 +1,6 @@
+*.local
+.env
+config/.admin-credentials.local
+/uploads/*
+!/uploads/.htaccess
+!/uploads/index.php

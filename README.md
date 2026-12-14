@@ -1,4 +1,4 @@
-# Umumiy O'rta Ta'lim Maktabi — Rasmiy Veb-sayt
+# Umumiy O'rta Ta'lim Maktabi — Rasmiy Veb-sayti
 
 - 🌐 **Sayt (GitHub Pages):** https://m47441819-web.github.io/Nuriddin/
 - 💻 **Kod:** https://github.com/m47441819-web/Nuriddin

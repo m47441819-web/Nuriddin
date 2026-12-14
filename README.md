@@ -4,7 +4,7 @@
 - 💻 **Kod:** https://github.com/m47441819-web/Nuriddin
 
 > GitHub Pages'dagi sayt — PHP saytning statik (HTML) nusxasi (`gh-pages` branch). Admin panel va aloqa formasi faqat PHP + MySQL serverda ishlaydi.
-> Statik nusxani yangilash: `tools/static-export/` (`php dump.php > data.json`, keyin `python build.py site`).
+> Statik nusxani yangilash: `tools/static-export/` (`php tools/static-export/dump.php > tools/static-export/data.json`, keyin `python tools/static-export/build.py <papka>`).
 
 ---
 

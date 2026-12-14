@@ -1,3 +1,13 @@
+# Umumiy O'rta Ta'lim Maktabi — Rasmiy Veb-sayt
+
+- 🌐 **Sayt (GitHub Pages):** https://m47441819-web.github.io/Nuriddin/
+- 💻 **Kod:** https://github.com/m47441819-web/Nuriddin
+
+> GitHub Pages'dagi sayt — PHP saytning statik (HTML) nusxasi (`gh-pages` branch). Admin panel va aloqa formasi faqat PHP + MySQL serverda ishlaydi.
+> Statik nusxani yangilash: `tools/static-export/` (`php dump.php > data.json`, keyin `python build.py site`).
+
+---
+
 # Umumiy O'rta Ta'lim Maktabi — Rasmiy Veb-sayt va Boshqaruv Tizimi
 
 Zamonaviy xalqaro ta'lim standartlari ruhida yaratilgan, to'liq funksional maktab axborot portali va admin boshqaruv tizimi (**O'zbek tili — Lotin alifbosi**).

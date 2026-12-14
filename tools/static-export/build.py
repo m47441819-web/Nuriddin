@@ -25,8 +25,10 @@ def internal(href):
     if not path.endswith(".php") or path.startswith(("admin/", "api/")): return None
     return rest
 
-if OUT.exists(): shutil.rmtree(OUT)
-OUT.mkdir(parents=True)
+OUT.mkdir(parents=True, exist_ok=True)
+for item in OUT.iterdir():  # .git (gh-pages) saqlanadi
+    if item.name == ".git": continue
+    shutil.rmtree(item) if item.is_dir() else item.unlink()
 seen, queue = set(), ["index.php"]
 while queue:
     page = queue.pop(0)

@@ -1,0 +1,339 @@
+<!DOCTYPE html>
+<html lang="uz">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Aloqa — Umumiy O&#039;rta Ta&#039;lim Maktabi</title>
+  <meta name="description" content="Bilimli avlod, yuksak kelajak va mustahkam qadriyatlar sari birgalikda.">
+  <meta name="csrf-token" content="8721ed07feff9ab41ff82da471a2f245f63c4c02fdd2e6bdb432377f12891df0">
+
+  <!-- Google Fonts: Inter (matn) & Montserrat (sarlavhalar) -->
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Montserrat:wght@600;700;800&display=swap" rel="stylesheet">
+
+  <!-- Font Awesome & Swiper CSS -->
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.2/css/all.min.css" crossorigin="anonymous" referrerpolicy="no-referrer">
+  <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/swiper@11/swiper-bundle.min.css">
+
+  <!-- Design System -->
+  <link rel="stylesheet" href="assets/css/main.css?v=1797257350">
+
+  <script>
+    window.APP_CONFIG = {
+      baseUrl: ".",
+      csrfToken: "8721ed07feff9ab41ff82da471a2f245f63c4c02fdd2e6bdb432377f12891df0",
+      fallbackSchoolImg: "/school-website/assets/images/placeholder-school.svg",
+      fallbackPortraitImg: "/school-website/assets/images/placeholder-portrait.svg"    };
+  </script>
+</head>
+<body>
+
+  <!-- Page Loading Transition -->
+  <div class="page-loader" id="pageLoader" aria-hidden="true">
+    <div class="page-loader__inner">
+      <img src="assets/images/logo-mark.svg" alt="" width="44" height="44">
+      <div class="page-loader__bar"></div>
+    </div>
+  </div>
+
+  <!-- Sticky Header -->
+  <header class="site-header is-solid" id="siteHeader">
+    <div class="container header-inner">
+      <a href="index.html" class="brand" aria-label="Umumiy O&#039;rta Ta&#039;lim Maktabi">
+        <img src="assets/images/logo-mark.svg" alt="Umumiy O&#039;rta Ta&#039;lim Maktabi" class="brand__mark">
+        <span class="brand__text">
+          <span class="brand__name">Umumiy O&#039;rta Ta&#039;lim Maktabi</span>
+          <span class="brand__sub">1-IDUM Maktab</span>
+        </span>
+      </a>
+
+      <nav class="primary-nav" aria-label="Asosiy menyu">
+        <a href="index.html" class="nav-link ">Bosh sahifa</a>
+        <a href="about.html" class="nav-link ">Maktab haqida</a>
+        <a href="news.html" class="nav-link ">Yangiliklar</a>
+        <a href="teachers.html" class="nav-link ">O'qituvchilar</a>
+        <a href="students.html" class="nav-link ">O'quvchilar</a>
+        <a href="gallery.html" class="nav-link ">Galereya</a>
+        <a href="events.html" class="nav-link ">Tadbirlar</a>
+        <a href="contact.html" class="nav-link is-active">Aloqa</a>
+      </nav>
+
+      <div class="header-actions">
+        <button type="button" class="icon-btn" id="openSearchBtn" aria-label="Saytdan qidirish">
+          <i class="fa-solid fa-magnifying-glass"></i>
+        </button>
+        <button type="button" class="icon-btn mobile-toggle" id="openMobileMenu" aria-label="Mobil menyuni ochish">
+          <i class="fa-solid fa-bars"></i>
+        </button>
+      </div>
+    </div>
+  </header>
+
+  <!-- Mobile Navigation Drawer -->
+  <div class="mobile-drawer" id="mobileDrawer" aria-hidden="true">
+    <div>
+      <div class="mobile-drawer__top">
+        <span class="brand">
+          <img src="assets/images/logo-mark.svg" alt="" class="brand__mark">
+          <span class="brand__text">
+            <span class="brand__name">Umumiy O&#039;rta Ta&#039;lim Maktabi</span>
+            <span class="brand__sub">1-IDUM Maktab</span>
+          </span>
+        </span>
+        <button type="button" class="icon-btn" id="closeMobileMenu" aria-label="Menyuni yopish">
+          <i class="fa-solid fa-xmark"></i>
+        </button>
+      </div>
+
+      <nav class="mobile-drawer__links" aria-label="Mobil navigatsiya">
+        <a href="index.html" class="mobile-drawer__link ">Bosh sahifa</a>
+        <a href="about.html" class="mobile-drawer__link ">Maktab haqida</a>
+        <a href="news.html" class="mobile-drawer__link ">Yangiliklar</a>
+        <a href="teachers.html" class="mobile-drawer__link ">O'qituvchilar</a>
+        <a href="students.html" class="mobile-drawer__link ">O'quvchilar</a>
+        <a href="gallery.html" class="mobile-drawer__link ">Galereya</a>
+        <a href="events.html" class="mobile-drawer__link ">Tadbirlar</a>
+        <a href="contact.html" class="mobile-drawer__link is-active">Aloqa</a>
+      </nav>
+    </div>
+
+    <div class="mobile-drawer__meta">
+      <span><i class="fa-solid fa-phone"></i> +998 (71) 234-56-78</span>
+      <span><i class="fa-solid fa-envelope"></i> info@maktab-talim.uz</span>
+    </div>
+  </div>
+
+  <!-- Global Search Modal -->
+  <div class="search-modal" id="searchModal" role="dialog" aria-modal="true" aria-labelledby="searchModalLabel" aria-hidden="true">
+    <div class="search-modal__dialog">
+      <div class="search-modal__bar">
+        <i class="fa-solid fa-magnifying-glass"></i>
+        <label for="globalSearchInput" id="searchModalLabel" class="sr-only">Qidiruv</label>
+        <input type="search" id="globalSearchInput" class="search-modal__input" placeholder="Yangilik, o'qituvchi, tadbir yoki yutuq qidiring..." autocomplete="off">
+        <button type="button" class="icon-btn" id="closeSearchBtn" style="color: var(--navy); border-color: var(--border);" aria-label="Qidiruvni yopish">
+          <i class="fa-solid fa-xmark"></i>
+        </button>
+      </div>
+      <div class="search-modal__results" id="globalSearchResults">
+        <div class="search-empty">Kamida 2 ta belgi kiriting — yangiliklar, ustozlar, tadbirlar va yutuqlar bo'yicha tezkor qidiruv.</div>
+      </div>
+    </div>
+  </div>
+
+  <main id="mainContent">
+
+<section class="page-hero">
+  <div class="container">
+    <nav class="breadcrumbs" aria-label="Yo'l xaritasi">
+      <a href="index.html">Bosh sahifa</a>
+      <span>/</span>
+      <span>Aloqa</span>
+    </nav>
+    <span class="eyebrow eyebrow--light">Murojaat va qabul</span>
+    <h1 class="section-title section-title--light">Maktab ma'muriyati bilan bog'laning</h1>
+  </div>
+</section>
+
+<section class="section section--ivory" id="contact">
+  <div class="container">
+    <div class="contact-grid">
+      <div class="reveal-up">
+        <span class="eyebrow">Aloqa markazi</span>
+        <h2 class="section-title">Savollaringiz bormi? Biz bilan bog'laning</h2>
+        <p class="section-lead">
+          Qabul jarayoni, o'quv dasturlari, fan to'garaklari yoki hamkorlik masalalari bo'yicha murojaatingizni qoldiring.
+        </p>
+
+        <div class="contact-info-list">
+          <div class="contact-info-item">
+            <div class="contact-info-item__icon"><i class="fa-solid fa-location-dot"></i></div>
+            <div>
+              <div class="contact-info-item__label">Manzil</div>
+              <div class="contact-info-item__val">Toshkent shahri, Yunusobod tumani, Amir Temur shoh ko&#039;chasi, 108-uy</div>
+            </div>
+          </div>
+
+          <div class="contact-info-item">
+            <div class="contact-info-item__icon"><i class="fa-solid fa-phone"></i></div>
+            <div>
+              <div class="contact-info-item__label">Telefon raqamlar</div>
+              <div class="contact-info-item__val">
+                +998 (71) 234-56-78                                  <br><span style="font-weight: 500; color: var(--muted);">+998 (90) 912-34-56</span>
+                              </div>
+            </div>
+          </div>
+
+          <div class="contact-info-item">
+            <div class="contact-info-item__icon"><i class="fa-solid fa-envelope"></i></div>
+            <div>
+              <div class="contact-info-item__label">Elektron pochta</div>
+              <div class="contact-info-item__val">info@maktab-talim.uz</div>
+            </div>
+          </div>
+
+          <div class="contact-info-item">
+            <div class="contact-info-item__icon"><i class="fa-regular fa-clock"></i></div>
+            <div>
+              <div class="contact-info-item__label">Ish vaqti</div>
+              <div class="contact-info-item__val">Dushanba – Shanba: 08:00 – 17:30</div>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <div class="contact-form-card reveal-up">
+        <h3 style="margin: 0 0 6px; font-family: var(--font-display); font-size: 1.6rem;">Murojaat yuborish</h3>
+        <p style="margin: 0 0 24px; color: var(--muted); font-size: 0.92rem;">Barcha maydonlarni to'ldiring — xabaringiz ma'muriyatga darhol yetkaziladi.</p>
+
+        <div class="form-alert" id="contactFormAlert" role="alert"></div>
+
+        <form id="contactForm" action="api/contact.php" method="post" novalidate>
+          <input type="hidden" name="csrf_token" value="8721ed07feff9ab41ff82da471a2f245f63c4c02fdd2e6bdb432377f12891df0">          <div class="form-grid">
+            <div class="form-group">
+              <label for="contactName" class="form-label">F.I.Sh. *</label>
+              <input type="text" id="contactName" name="full_name" class="form-control" placeholder="Masalan: Karimov Aziz" required minlength="3">
+              <span class="form-error" data-error-for="full_name"></span>
+            </div>
+
+            <div class="form-group">
+              <label for="contactPhone" class="form-label">Telefon raqam *</label>
+              <input type="tel" id="contactPhone" name="phone" class="form-control" placeholder="+998 90 123-45-67" required>
+              <span class="form-error" data-error-for="phone"></span>
+            </div>
+
+            <div class="form-group">
+              <label for="contactEmail" class="form-label">Elektron pochta *</label>
+              <input type="email" id="contactEmail" name="email" class="form-control" placeholder="example@mail.uz" required>
+              <span class="form-error" data-error-for="email"></span>
+            </div>
+
+            <div class="form-group">
+              <label for="contactSubject" class="form-label">Mavzu *</label>
+              <input type="text" id="contactSubject" name="subject" class="form-control" placeholder="Qabul yoki umumiy savol" required>
+              <span class="form-error" data-error-for="subject"></span>
+            </div>
+
+            <div class="form-group form-group--full">
+              <label for="contactMessage" class="form-label">Xabar matni *</label>
+              <textarea id="contactMessage" name="message" rows="4" class="form-control" placeholder="Murojaatingiz tafsilotlarini yozing..." required minlength="10"></textarea>
+              <span class="form-error" data-error-for="message"></span>
+            </div>
+          </div>
+
+          <div style="margin-top: 20px;">
+            <button type="submit" class="btn btn--primary" id="contactSubmitBtn">
+              <span>Xabarni yuborish</span>
+              <i class="fa-solid fa-arrow-right"></i>
+            </button>
+          </div>
+        </form>
+      </div>
+    </div>
+
+    <div class="map-frame reveal-up">
+      <iframe
+        title="Maktab joylashuvi xaritasi"
+        src="https://maps.google.com/maps?q=41.338525%2C69.284546&amp;t=&amp;z=15&amp;ie=UTF8&amp;iwloc=&amp;output=embed"
+        loading="lazy"
+        referrerpolicy="no-referrer-when-downgrade"
+        allowfullscreen>
+      </iframe>
+    </div>
+  </div>
+</section>
+
+  </main>
+
+  <!-- Gallery Lightbox Modal -->
+  <div class="lightbox" id="galleryLightbox" role="dialog" aria-modal="true" aria-hidden="true">
+    <button type="button" class="lightbox__close" id="lightboxClose" aria-label="Yopish">
+      <i class="fa-solid fa-xmark"></i>
+    </button>
+    <button type="button" class="lightbox__nav lightbox__nav--prev" id="lightboxPrev" aria-label="Oldingi rasm">
+      <i class="fa-solid fa-chevron-left"></i>
+    </button>
+    <figure class="lightbox__figure">
+      <img src="" alt="" class="lightbox__img" id="lightboxImg">
+      <figcaption class="lightbox__caption">
+        <h4 id="lightboxTitle"></h4>
+        <p id="lightboxDesc"></p>
+      </figcaption>
+    </figure>
+    <button type="button" class="lightbox__nav lightbox__nav--next" id="lightboxNext" aria-label="Keyingi rasm">
+      <i class="fa-solid fa-chevron-right"></i>
+    </button>
+  </div>
+
+  <!-- Footer -->
+  <footer class="site-footer">
+    <div class="container">
+      <div class="footer-grid">
+        <div>
+          <a href="index.html" class="brand">
+            <img src="assets/images/logo-mark.svg" alt="Umumiy O&#039;rta Ta&#039;lim Maktabi" class="brand__mark">
+            <span class="brand__text">
+              <span class="brand__name">Umumiy O&#039;rta Ta&#039;lim Maktabi</span>
+              <span class="brand__sub">1-IDUM Maktab</span>
+            </span>
+          </a>
+          <p style="margin: 18px 0 0; font-size: 0.93rem; max-width: 38ch; line-height: 1.7;">
+            Bilimli avlod, yuksak kelajak va mustahkam qadriyatlar sari birgalikda.          </p>
+          <div class="social-row">
+                          <a href="https://t.me/maktab_rasmiy" target="_blank" rel="noopener noreferrer" class="social-link" aria-label="Telegram"><i class="fa-brands fa-telegram"></i></a>
+                                      <a href="https://instagram.com/maktab_rasmiy" target="_blank" rel="noopener noreferrer" class="social-link" aria-label="Instagram"><i class="fa-brands fa-instagram"></i></a>
+                                      <a href="https://youtube.com/@maktab_rasmiy" target="_blank" rel="noopener noreferrer" class="social-link" aria-label="YouTube"><i class="fa-brands fa-youtube"></i></a>
+                                      <a href="https://facebook.com/maktab_rasmiy" target="_blank" rel="noopener noreferrer" class="social-link" aria-label="Facebook"><i class="fa-brands fa-facebook-f"></i></a>
+                      </div>
+        </div>
+
+        <div>
+          <h3 class="footer-heading">Sahifalar</h3>
+          <ul class="footer-links">
+            <li><a href="index.html">Bosh sahifa</a></li>
+            <li><a href="about.html">Maktab haqida</a></li>
+            <li><a href="news.html">Yangiliklar</a></li>
+            <li><a href="teachers.html">O'qituvchilar</a></li>
+          </ul>
+        </div>
+
+        <div>
+          <h3 class="footer-heading">Ta'lim hayoti</h3>
+          <ul class="footer-links">
+            <li><a href="students.html">O'quvchilar va Yutuqlar</a></li>
+            <li><a href="gallery.html">Fotogalereya</a></li>
+            <li><a href="events.html">Tadbirlar taqvimi</a></li>
+            <li><a href="contact.html">Aloqa va Qabul</a></li>
+            <li><a href="https://github.com/m47441819-web/Nuriddin">Admin panel</a></li>
+          </ul>
+        </div>
+
+        <div>
+          <h3 class="footer-heading">Bog'lanish</h3>
+          <ul class="footer-links">
+            <li><i class="fa-solid fa-location-dot" style="color: var(--gold); margin-right: 8px;"></i>Toshkent shahri, Yunusobod tumani, Amir Temur shoh ko&#039;chasi, 108-uy</li>
+            <li><i class="fa-solid fa-phone" style="color: var(--gold); margin-right: 8px;"></i>+998 (71) 234-56-78</li>
+            <li><i class="fa-solid fa-envelope" style="color: var(--gold); margin-right: 8px;"></i>info@maktab-talim.uz</li>
+            <li><i class="fa-regular fa-clock" style="color: var(--gold); margin-right: 8px;"></i>Dushanba – Shanba: 08:00 – 17:30</li>
+          </ul>
+        </div>
+      </div>
+
+      <div class="footer-bottom">
+        <span>&copy; 2026 Umumiy O&#039;rta Ta&#039;lim Maktabi. Barcha huquqlar himoyalangan.</span>
+        <span>O'zbekiston Respublikasi Ta'lim Standartlari asosida</span>
+      </div>
+    </div>
+  </footer>
+
+  <!-- Libraries: jQuery, GSAP + ScrollTrigger, Swiper -->
+  <script src="https://code.jquery.com/jquery-3.7.1.min.js" crossorigin="anonymous"></script>
+  <script src="https://cdn.jsdelivr.net/npm/gsap@3.12.5/dist/gsap.min.js"></script>
+  <script src="https://cdn.jsdelivr.net/npm/gsap@3.12.5/dist/ScrollTrigger.min.js"></script>
+  <script src="https://cdn.jsdelivr.net/npm/swiper@11/swiper-bundle.min.js"></script>
+
+  <!-- Main Application JS -->
+  <script src="assets/js/static-shim.js"></script>
+  <script src="assets/js/main.js"></script>
+</body>
+</html>

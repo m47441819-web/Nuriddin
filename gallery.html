@@ -1,0 +1,342 @@
+<!DOCTYPE html>
+<html lang="uz">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Galereya — Umumiy O&#039;rta Ta&#039;lim Maktabi</title>
+  <meta name="description" content="Bilimli avlod, yuksak kelajak va mustahkam qadriyatlar sari birgalikda.">
+  <meta name="csrf-token" content="7ee135d232058ef5bdf67e48f12939cd8a351d1bf225eefbcc186f0f118651e1">
+
+  <!-- Google Fonts: Inter (matn) & Montserrat (sarlavhalar) -->
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Montserrat:wght@600;700;800&display=swap" rel="stylesheet">
+
+  <!-- Font Awesome & Swiper CSS -->
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.2/css/all.min.css" crossorigin="anonymous" referrerpolicy="no-referrer">
+  <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/swiper@11/swiper-bundle.min.css">
+
+  <!-- Design System -->
+  <link rel="stylesheet" href="assets/css/main.css?v=1797257350">
+
+  <script>
+    window.APP_CONFIG = {
+      baseUrl: ".",
+      csrfToken: "7ee135d232058ef5bdf67e48f12939cd8a351d1bf225eefbcc186f0f118651e1",
+      fallbackSchoolImg: "/school-website/assets/images/placeholder-school.svg",
+      fallbackPortraitImg: "/school-website/assets/images/placeholder-portrait.svg"    };
+  </script>
+</head>
+<body>
+
+  <!-- Page Loading Transition -->
+  <div class="page-loader" id="pageLoader" aria-hidden="true">
+    <div class="page-loader__inner">
+      <img src="assets/images/logo-mark.svg" alt="" width="44" height="44">
+      <div class="page-loader__bar"></div>
+    </div>
+  </div>
+
+  <!-- Sticky Header -->
+  <header class="site-header is-solid" id="siteHeader">
+    <div class="container header-inner">
+      <a href="index.html" class="brand" aria-label="Umumiy O&#039;rta Ta&#039;lim Maktabi">
+        <img src="assets/images/logo-mark.svg" alt="Umumiy O&#039;rta Ta&#039;lim Maktabi" class="brand__mark">
+        <span class="brand__text">
+          <span class="brand__name">Umumiy O&#039;rta Ta&#039;lim Maktabi</span>
+          <span class="brand__sub">1-IDUM Maktab</span>
+        </span>
+      </a>
+
+      <nav class="primary-nav" aria-label="Asosiy menyu">
+        <a href="index.html" class="nav-link ">Bosh sahifa</a>
+        <a href="about.html" class="nav-link ">Maktab haqida</a>
+        <a href="news.html" class="nav-link ">Yangiliklar</a>
+        <a href="teachers.html" class="nav-link ">O'qituvchilar</a>
+        <a href="students.html" class="nav-link ">O'quvchilar</a>
+        <a href="gallery.html" class="nav-link is-active">Galereya</a>
+        <a href="events.html" class="nav-link ">Tadbirlar</a>
+        <a href="contact.html" class="nav-link ">Aloqa</a>
+      </nav>
+
+      <div class="header-actions">
+        <button type="button" class="icon-btn" id="openSearchBtn" aria-label="Saytdan qidirish">
+          <i class="fa-solid fa-magnifying-glass"></i>
+        </button>
+        <button type="button" class="icon-btn mobile-toggle" id="openMobileMenu" aria-label="Mobil menyuni ochish">
+          <i class="fa-solid fa-bars"></i>
+        </button>
+      </div>
+    </div>
+  </header>
+
+  <!-- Mobile Navigation Drawer -->
+  <div class="mobile-drawer" id="mobileDrawer" aria-hidden="true">
+    <div>
+      <div class="mobile-drawer__top">
+        <span class="brand">
+          <img src="assets/images/logo-mark.svg" alt="" class="brand__mark">
+          <span class="brand__text">
+            <span class="brand__name">Umumiy O&#039;rta Ta&#039;lim Maktabi</span>
+            <span class="brand__sub">1-IDUM Maktab</span>
+          </span>
+        </span>
+        <button type="button" class="icon-btn" id="closeMobileMenu" aria-label="Menyuni yopish">
+          <i class="fa-solid fa-xmark"></i>
+        </button>
+      </div>
+
+      <nav class="mobile-drawer__links" aria-label="Mobil navigatsiya">
+        <a href="index.html" class="mobile-drawer__link ">Bosh sahifa</a>
+        <a href="about.html" class="mobile-drawer__link ">Maktab haqida</a>
+        <a href="news.html" class="mobile-drawer__link ">Yangiliklar</a>
+        <a href="teachers.html" class="mobile-drawer__link ">O'qituvchilar</a>
+        <a href="students.html" class="mobile-drawer__link ">O'quvchilar</a>
+        <a href="gallery.html" class="mobile-drawer__link is-active">Galereya</a>
+        <a href="events.html" class="mobile-drawer__link ">Tadbirlar</a>
+        <a href="contact.html" class="mobile-drawer__link ">Aloqa</a>
+      </nav>
+    </div>
+
+    <div class="mobile-drawer__meta">
+      <span><i class="fa-solid fa-phone"></i> +998 (71) 234-56-78</span>
+      <span><i class="fa-solid fa-envelope"></i> info@maktab-talim.uz</span>
+    </div>
+  </div>
+
+  <!-- Global Search Modal -->
+  <div class="search-modal" id="searchModal" role="dialog" aria-modal="true" aria-labelledby="searchModalLabel" aria-hidden="true">
+    <div class="search-modal__dialog">
+      <div class="search-modal__bar">
+        <i class="fa-solid fa-magnifying-glass"></i>
+        <label for="globalSearchInput" id="searchModalLabel" class="sr-only">Qidiruv</label>
+        <input type="search" id="globalSearchInput" class="search-modal__input" placeholder="Yangilik, o'qituvchi, tadbir yoki yutuq qidiring..." autocomplete="off">
+        <button type="button" class="icon-btn" id="closeSearchBtn" style="color: var(--navy); border-color: var(--border);" aria-label="Qidiruvni yopish">
+          <i class="fa-solid fa-xmark"></i>
+        </button>
+      </div>
+      <div class="search-modal__results" id="globalSearchResults">
+        <div class="search-empty">Kamida 2 ta belgi kiriting — yangiliklar, ustozlar, tadbirlar va yutuqlar bo'yicha tezkor qidiruv.</div>
+      </div>
+    </div>
+  </div>
+
+  <main id="mainContent">
+
+<section class="page-hero">
+  <div class="container">
+    <nav class="breadcrumbs" aria-label="Yo'l xaritasi">
+      <a href="index.html">Bosh sahifa</a>
+      <span>/</span>
+      <span>Galereya</span>
+    </nav>
+    <span class="eyebrow eyebrow--light">Maktab fotoarxivi</span>
+    <h1 class="section-title section-title--light">Maktab hayoti suratlarda</h1>
+  </div>
+</section>
+
+<section class="section section--ivory">
+  <div class="container">
+    <div class="filter-bar" data-gallery-filter="ajax">
+      <button type="button" class="filter-btn is-active" data-category="Barchasi">Barchasi</button>
+              <button type="button" class="filter-btn " data-category="Dars jarayonlari">Dars jarayonlari</button>
+              <button type="button" class="filter-btn " data-category="Maktab hayoti">Maktab hayoti</button>
+              <button type="button" class="filter-btn " data-category="Sport">Sport</button>
+              <button type="button" class="filter-btn " data-category="Tadbirlar">Tadbirlar</button>
+          </div>
+
+    <div class="gallery-masonry" id="galleryGrid">
+              <figure
+          class="gallery-item reveal-up"
+          data-lightbox-item
+          data-src="https://images.unsplash.com/photo-1580582932707-520aed937b7b?auto=format&amp;fit=crop&amp;w=1200&amp;q=85"
+          data-title="Zamonaviy maktab binosi va hovlisi"
+          data-caption="Yorug&#039; va keng me&#039;moriy yechimga ega bosh o&#039;quv korpusi.">
+          <img src="https://images.unsplash.com/photo-1580582932707-520aed937b7b?auto=format&amp;fit=crop&amp;w=1200&amp;q=85" alt="Zamonaviy maktab binosi va hovlisi" loading="lazy" data-fallback="school">
+          <figcaption class="gallery-item__overlay">
+            <span class="gallery-item__cat">Maktab hayoti</span>
+            <h2 class="gallery-item__title">Zamonaviy maktab binosi va hovlisi</h2>
+          </figcaption>
+        </figure>
+              <figure
+          class="gallery-item reveal-up"
+          data-lightbox-item
+          data-src="https://images.unsplash.com/photo-1509062522246-3755977927d7?auto=format&amp;fit=crop&amp;w=1200&amp;q=85"
+          data-title="Interaktiv matematika darsi"
+          data-caption="Yuqori sinf o&#039;quvchilari bilan jamoaviy masala yechish mashg&#039;uloti.">
+          <img src="https://images.unsplash.com/photo-1509062522246-3755977927d7?auto=format&amp;fit=crop&amp;w=1200&amp;q=85" alt="Interaktiv matematika darsi" loading="lazy" data-fallback="school">
+          <figcaption class="gallery-item__overlay">
+            <span class="gallery-item__cat">Dars jarayonlari</span>
+            <h2 class="gallery-item__title">Interaktiv matematika darsi</h2>
+          </figcaption>
+        </figure>
+              <figure
+          class="gallery-item reveal-up"
+          data-lightbox-item
+          data-src="https://images.unsplash.com/photo-1521587760476-6c12a4b040da?auto=format&amp;fit=crop&amp;w=1200&amp;q=85"
+          data-title="Axborot-resurs markazi va kutubxona"
+          data-caption="Tinch mutolaa va ilmiy izlanishlar uchun jihozlangan o&#039;quv zali.">
+          <img src="https://images.unsplash.com/photo-1521587760476-6c12a4b040da?auto=format&amp;fit=crop&amp;w=1200&amp;q=85" alt="Axborot-resurs markazi va kutubxona" loading="lazy" data-fallback="school">
+          <figcaption class="gallery-item__overlay">
+            <span class="gallery-item__cat">Maktab hayoti</span>
+            <h2 class="gallery-item__title">Axborot-resurs markazi va kutubxona</h2>
+          </figcaption>
+        </figure>
+              <figure
+          class="gallery-item reveal-up"
+          data-lightbox-item
+          data-src="https://images.unsplash.com/photo-1532094349884-543bc11b234d?auto=format&amp;fit=crop&amp;w=1200&amp;q=85"
+          data-title="Kimyo va fizika amaliy laboratoriyasi"
+          data-caption="O&#039;quvchilar ilmiy tajribalarni ustoz nazorati ostida bajarishmoqda.">
+          <img src="https://images.unsplash.com/photo-1532094349884-543bc11b234d?auto=format&amp;fit=crop&amp;w=1200&amp;q=85" alt="Kimyo va fizika amaliy laboratoriyasi" loading="lazy" data-fallback="school">
+          <figcaption class="gallery-item__overlay">
+            <span class="gallery-item__cat">Dars jarayonlari</span>
+            <h2 class="gallery-item__title">Kimyo va fizika amaliy laboratoriyasi</h2>
+          </figcaption>
+        </figure>
+              <figure
+          class="gallery-item reveal-up"
+          data-lightbox-item
+          data-src="https://images.unsplash.com/photo-1541339907198-e08756dedf3f?auto=format&amp;fit=crop&amp;w=1200&amp;q=85"
+          data-title="Bitiruv kechasi va taqdirlash marosimi"
+          data-caption="O&#039;quv yilining eng faol va a&#039;lochi o&#039;quvchilarini sharaflash tadbiri.">
+          <img src="https://images.unsplash.com/photo-1541339907198-e08756dedf3f?auto=format&amp;fit=crop&amp;w=1200&amp;q=85" alt="Bitiruv kechasi va taqdirlash marosimi" loading="lazy" data-fallback="school">
+          <figcaption class="gallery-item__overlay">
+            <span class="gallery-item__cat">Tadbirlar</span>
+            <h2 class="gallery-item__title">Bitiruv kechasi va taqdirlash marosimi</h2>
+          </figcaption>
+        </figure>
+              <figure
+          class="gallery-item reveal-up"
+          data-lightbox-item
+          data-src="https://images.unsplash.com/photo-1546519638-68e109498ffc?auto=format&amp;fit=crop&amp;w=1200&amp;q=85"
+          data-title="Sport majmuasidagi basketbol musobaqasi"
+          data-caption="Maktablararo do&#039;stlik turnirining hal qiluvchi uchrashuvi.">
+          <img src="https://images.unsplash.com/photo-1546519638-68e109498ffc?auto=format&amp;fit=crop&amp;w=1200&amp;q=85" alt="Sport majmuasidagi basketbol musobaqasi" loading="lazy" data-fallback="school">
+          <figcaption class="gallery-item__overlay">
+            <span class="gallery-item__cat">Sport</span>
+            <h2 class="gallery-item__title">Sport majmuasidagi basketbol musobaqasi</h2>
+          </figcaption>
+        </figure>
+              <figure
+          class="gallery-item reveal-up"
+          data-lightbox-item
+          data-src="https://images.unsplash.com/photo-1503676260728-1c00da094a0b?auto=format&amp;fit=crop&amp;w=1200&amp;q=85"
+          data-title="Boshlang&#039;ich sinf ijodiy mashg&#039;uloti"
+          data-caption="Kichik yoshdagi o&#039;quvchilar bilan tasviriy san&#039;at va mantiq darsi.">
+          <img src="https://images.unsplash.com/photo-1503676260728-1c00da094a0b?auto=format&amp;fit=crop&amp;w=1200&amp;q=85" alt="Boshlang&#039;ich sinf ijodiy mashg&#039;uloti" loading="lazy" data-fallback="school">
+          <figcaption class="gallery-item__overlay">
+            <span class="gallery-item__cat">Dars jarayonlari</span>
+            <h2 class="gallery-item__title">Boshlang&#039;ich sinf ijodiy mashg&#039;uloti</h2>
+          </figcaption>
+        </figure>
+              <figure
+          class="gallery-item reveal-up"
+          data-lightbox-item
+          data-src="https://images.unsplash.com/photo-1517245386807-bb43f82c33c4?auto=format&amp;fit=crop&amp;w=1200&amp;q=85"
+          data-title="Yosh dasturchilar klubi uchrashuvi"
+          data-caption="Informatika xonasida web-dasturlash bo&#039;yicha loyihalar taqdimoti.">
+          <img src="https://images.unsplash.com/photo-1517245386807-bb43f82c33c4?auto=format&amp;fit=crop&amp;w=1200&amp;q=85" alt="Yosh dasturchilar klubi uchrashuvi" loading="lazy" data-fallback="school">
+          <figcaption class="gallery-item__overlay">
+            <span class="gallery-item__cat">Tadbirlar</span>
+            <h2 class="gallery-item__title">Yosh dasturchilar klubi uchrashuvi</h2>
+          </figcaption>
+        </figure>
+          </div>
+  </div>
+</section>
+
+  </main>
+
+  <!-- Gallery Lightbox Modal -->
+  <div class="lightbox" id="galleryLightbox" role="dialog" aria-modal="true" aria-hidden="true">
+    <button type="button" class="lightbox__close" id="lightboxClose" aria-label="Yopish">
+      <i class="fa-solid fa-xmark"></i>
+    </button>
+    <button type="button" class="lightbox__nav lightbox__nav--prev" id="lightboxPrev" aria-label="Oldingi rasm">
+      <i class="fa-solid fa-chevron-left"></i>
+    </button>
+    <figure class="lightbox__figure">
+      <img src="" alt="" class="lightbox__img" id="lightboxImg">
+      <figcaption class="lightbox__caption">
+        <h4 id="lightboxTitle"></h4>
+        <p id="lightboxDesc"></p>
+      </figcaption>
+    </figure>
+    <button type="button" class="lightbox__nav lightbox__nav--next" id="lightboxNext" aria-label="Keyingi rasm">
+      <i class="fa-solid fa-chevron-right"></i>
+    </button>
+  </div>
+
+  <!-- Footer -->
+  <footer class="site-footer">
+    <div class="container">
+      <div class="footer-grid">
+        <div>
+          <a href="index.html" class="brand">
+            <img src="assets/images/logo-mark.svg" alt="Umumiy O&#039;rta Ta&#039;lim Maktabi" class="brand__mark">
+            <span class="brand__text">
+              <span class="brand__name">Umumiy O&#039;rta Ta&#039;lim Maktabi</span>
+              <span class="brand__sub">1-IDUM Maktab</span>
+            </span>
+          </a>
+          <p style="margin: 18px 0 0; font-size: 0.93rem; max-width: 38ch; line-height: 1.7;">
+            Bilimli avlod, yuksak kelajak va mustahkam qadriyatlar sari birgalikda.          </p>
+          <div class="social-row">
+                          <a href="https://t.me/maktab_rasmiy" target="_blank" rel="noopener noreferrer" class="social-link" aria-label="Telegram"><i class="fa-brands fa-telegram"></i></a>
+                                      <a href="https://instagram.com/maktab_rasmiy" target="_blank" rel="noopener noreferrer" class="social-link" aria-label="Instagram"><i class="fa-brands fa-instagram"></i></a>
+                                      <a href="https://youtube.com/@maktab_rasmiy" target="_blank" rel="noopener noreferrer" class="social-link" aria-label="YouTube"><i class="fa-brands fa-youtube"></i></a>
+                                      <a href="https://facebook.com/maktab_rasmiy" target="_blank" rel="noopener noreferrer" class="social-link" aria-label="Facebook"><i class="fa-brands fa-facebook-f"></i></a>
+                      </div>
+        </div>
+
+        <div>
+          <h3 class="footer-heading">Sahifalar</h3>
+          <ul class="footer-links">
+            <li><a href="index.html">Bosh sahifa</a></li>
+            <li><a href="about.html">Maktab haqida</a></li>
+            <li><a href="news.html">Yangiliklar</a></li>
+            <li><a href="teachers.html">O'qituvchilar</a></li>
+          </ul>
+        </div>
+
+        <div>
+          <h3 class="footer-heading">Ta'lim hayoti</h3>
+          <ul class="footer-links">
+            <li><a href="students.html">O'quvchilar va Yutuqlar</a></li>
+            <li><a href="gallery.html">Fotogalereya</a></li>
+            <li><a href="events.html">Tadbirlar taqvimi</a></li>
+            <li><a href="contact.html">Aloqa va Qabul</a></li>
+            <li><a href="https://github.com/m47441819-web/Nuriddin">Admin panel</a></li>
+          </ul>
+        </div>
+
+        <div>
+          <h3 class="footer-heading">Bog'lanish</h3>
+          <ul class="footer-links">
+            <li><i class="fa-solid fa-location-dot" style="color: var(--gold); margin-right: 8px;"></i>Toshkent shahri, Yunusobod tumani, Amir Temur shoh ko&#039;chasi, 108-uy</li>
+            <li><i class="fa-solid fa-phone" style="color: var(--gold); margin-right: 8px;"></i>+998 (71) 234-56-78</li>
+            <li><i class="fa-solid fa-envelope" style="color: var(--gold); margin-right: 8px;"></i>info@maktab-talim.uz</li>
+            <li><i class="fa-regular fa-clock" style="color: var(--gold); margin-right: 8px;"></i>Dushanba – Shanba: 08:00 – 17:30</li>
+          </ul>
+        </div>
+      </div>
+
+      <div class="footer-bottom">
+        <span>&copy; 2026 Umumiy O&#039;rta Ta&#039;lim Maktabi. Barcha huquqlar himoyalangan.</span>
+        <span>O'zbekiston Respublikasi Ta'lim Standartlari asosida</span>
+      </div>
+    </div>
+  </footer>
+
+  <!-- Libraries: jQuery, GSAP + ScrollTrigger, Swiper -->
+  <script src="https://code.jquery.com/jquery-3.7.1.min.js" crossorigin="anonymous"></script>
+  <script src="https://cdn.jsdelivr.net/npm/gsap@3.12.5/dist/gsap.min.js"></script>
+  <script src="https://cdn.jsdelivr.net/npm/gsap@3.12.5/dist/ScrollTrigger.min.js"></script>
+  <script src="https://cdn.jsdelivr.net/npm/swiper@11/swiper-bundle.min.js"></script>
+
+  <!-- Main Application JS -->
+  <script src="assets/js/static-shim.js"></script>
+  <script src="assets/js/main.js"></script>
+</body>
+</html>

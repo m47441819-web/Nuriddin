@@ -1,0 +1,8 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 800 540" fill="none">
+  <rect width="800" height="540" fill="#101B35"/>
+  <rect x="36" y="36" width="728" height="468" stroke="#E9B96E" stroke-opacity="0.28" stroke-width="1"/>
+  <path d="M400 185L290 240V256H510V240L400 185Z" fill="#315ECA" fill-opacity="0.35" stroke="#E9B96E" stroke-width="2"/>
+  <path d="M312 256V344M368 256V344M432 256V344M488 256V344" stroke="#F8F8F4" stroke-opacity="0.7" stroke-width="4" stroke-linecap="square"/>
+  <rect x="280" y="344" width="240" height="14" fill="#E9B96E" fill-opacity="0.85"/>
+  <text x="400" y="405" text-anchor="middle" fill="#F8F8F4" font-family="Georgia, serif" font-size="22" letter-spacing="1.5">UMUMIY O'RTA TA'LIM MAKTABI</text>
+</svg>

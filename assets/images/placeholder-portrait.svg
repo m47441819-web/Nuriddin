@@ -1,0 +1,7 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 600 720" fill="none">
+  <rect width="600" height="720" fill="#EAEAE3"/>
+  <rect x="28" y="28" width="544" height="664" stroke="#101B35" stroke-opacity="0.1" stroke-width="1"/>
+  <circle cx="300" cy="275" r="78" fill="#101B35" fill-opacity="0.14"/>
+  <path d="M168 530C168 446.053 227.098 386 300 386C372.902 386 432 446.053 432 530" fill="#101B35" fill-opacity="0.14"/>
+  <text x="300" y="610" text-anchor="middle" fill="#778197" font-family="sans-serif" font-size="18" letter-spacing="1">USTOZ PORTRETI</text>
+</svg>

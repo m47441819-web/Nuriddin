@@ -10,7 +10,7 @@
 
 # Umumiy O'rta Ta'lim Maktabi — Rasmiy Veb-sayt va Boshqaruv Tizimi
 
-Zamonaviy xalqaro ta'lim standartlari ruhida yaratilgan, to'liq funksional maktab axborot portali va admin boshqaruv tizimi (**O'zbek tili — Lotin alifbosi**).
+Zamonaviy xalqaro ta'lim standartlari ruhida ishlab chiqilgan, to'liq funksional maktab axborot portali va admin boshqaruv tizimi (**O'zbek tili — Lotin alifbosi**).
 
 ---
 
@@ -30,7 +30,7 @@ Zamonaviy xalqaro ta'lim standartlari ruhida yaratilgan, to'liq funksional makta
 │   ├── /includes           # Admin header, footer va CRUD yordamchi funksiyalar
 │   ├── index.php           # Boshqaruv paneli statistikasi
 │   ├── login.php           # Rate-limiting himoyali kirish sahifasi
-│   ├── setup.php           # Birinchi administratorni yaratish sahifasi
+│   ├── setup.php           # Birinchi administratorni qo'shish sahifasi
 │   ├── logout.php          # Xavfsiz chiqish
 │   ├── news.php            # Yangiliklar CRUD
 │   ├── teachers.php        # O'qituvchilar CRUD
@@ -91,7 +91,7 @@ Zamonaviy xalqaro ta'lim standartlari ruhida yaratilgan, to'liq funksional makta
    ```bash
    mysql -u root -p < database/database.sql
    ```
-   Bu buyruq `school_website` ma'lumotlar bazasini, barcha 10 ta jadvalni, tashqi kalitlarni (`FOREIGN KEY`), indekslarni va o'zbek tilidagi boshlang'ich namuna ma'lumotlarni yaratadi.
+   Bu buyruq `school_website` ma'lumotlar bazasini, barcha 10 ta jadvalni, tashqi kalitlarni (`FOREIGN KEY`), indekslarni va o'zbek tilidagi boshlang'ich namuna ma'lumotlarni o'rnatadi.
 
 ### 3. Ulanish sozlamalarini tekshirish
 `config/config.php` faylida quyidagi konstantalarni serveringizga moslang (yoki muhit o'zgaruvchilari — `DB_HOST`, `DB_NAME`, `DB_USER`, `DB_PASS` orqali bering):
@@ -112,7 +112,7 @@ define('DB_PASS', getenv('DB_PASS') !== false ? getenv('DB_PASS') : '');
   ```
   So'ng brauzerda `http://localhost:8000/` ni oching.
 
-### 5. Birinchi Administratorni yaratish (`/admin`)
+### 5. Birinchi Administratorni qo'shish (`/admin`)
 Xavfsizlik nuqtai nazaridan kodda oldindan yozilgan (hardcoded) admin paroli mavjud **emas**:
 1. Brauzerda `/admin` (`http://localhost:8000/admin/`) manziliga kiring.
 2. Bazada hali administrator mavjud bo'lmagani uchun tizim avtomatik ravishda `/admin/setup.php` sahifasiga yo'naltiradi.
